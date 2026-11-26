@@ -3,6 +3,7 @@ export const BASE = { w: 800, h: 720 };
 export const MIN_W = 140;
 export const MAX_W = 800;
 export const CITY = "Shahjahanpur, Uttar Pradesh";
+export const GOOGLE_MAP_PIN = "https://maps.app.goo.gl/btdaZLSoWxkpjV1k6";
 
 export const DEFAULT_VILLAGES = [
   { id: "magtora", n: "Magtora", x: 550, y: 300, r: ["spur"] },

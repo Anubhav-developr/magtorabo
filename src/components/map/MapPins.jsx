@@ -6,7 +6,7 @@ function labelPos(v) {
   return { lx, ly, anchor };
 }
 
-export default function MapPins({ villages, selectedId, dimIds, onSelect }) {
+export default function MapPins({ villages, selectedId, dimIds, onSelect, onHover }) {
   return (
     <g id="mg-pins">
       {villages.map((v) => {
@@ -22,6 +22,10 @@ export default function MapPins({ villages, selectedId, dimIds, onSelect }) {
             data-id={v.id}
             transform={`translate(${v.x},${v.y})`}
             onClick={(e) => { e.stopPropagation(); onSelect(v.id); }}
+            onMouseEnter={() => onHover?.(v)}
+            onMouseLeave={() => onHover?.(null)}
+            onFocus={() => onHover?.(v)}
+            onBlur={() => onHover?.(null)}
             onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelect(v.id); } }}
           >
             <g className="sc" style={{ transformOrigin: "0 0" }}>

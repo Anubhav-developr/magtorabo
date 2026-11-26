@@ -16,6 +16,7 @@ import ComplaintBook from "./components/ComplaintBook.jsx";
 import IndiaPostPulse from "./components/IndiaPostPulse.jsx";
 import IndiaPostNews from "./components/IndiaPostNews.jsx";
 import PostalJourney from "./components/PostalJourney.jsx";
+import PostalStampGallery from "./components/PostalStampGallery.jsx";
 import { playContext } from "./utils/audioGuide.js";
 
 // "#kudra" -> "kudra" (valid id ho tabhi), warna null
@@ -73,7 +74,7 @@ export default function App() {
         </div>
         <div className="updates-after-villages">
           <IndiaPostNews />
-          <PostalJourney />
+          <div className="postal-bottom-row"><PostalJourney /><PostalStampGallery /></div>
         </div>
       </main>
       <main className="wide">

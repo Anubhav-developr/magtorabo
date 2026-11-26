@@ -1,5 +1,7 @@
 import { NEARBY } from "../../data/mapData.js";
 
+import { GOOGLE_MAP_PIN } from "../../data/mapData.js";
+
 export default function MapNearby({ village, landmarks, gq }) {
   if (!village) {
     return (
@@ -17,7 +19,7 @@ export default function MapNearby({ village, landmarks, gq }) {
         ? lms.map((l) => <span className="lm" key={l.id}>{l.ic} {l.n}</span>)
         : <span style={{ color: "var(--mut)" }}>कोई confirmed landmark नहीं जुड़ा।</span>}
       <div style={{ marginTop: 8 }}>
-        <a target="_blank" rel="noopener noreferrer" href={"https://www.google.com/maps/search/?api=1&query=" + gq()}>📍 Google Maps में खोलें</a>
+        <a target="_blank" rel="noopener noreferrer" href={GOOGLE_MAP_PIN}>📍 Google Maps में खोलें</a>
         <a target="_blank" rel="noopener noreferrer" href={"https://www.google.com/maps/dir/?api=1&destination=" + gq() + "&travelmode=driving"}>🧭 रास्ता</a>
       </div>
       <div style={{ marginTop: 4 }}>

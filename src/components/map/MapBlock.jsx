@@ -1,5 +1,5 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
-import { BASE, CITY, DEFAULT_LANDMARKS, DEFAULT_VILLAGES } from "../../data/mapData.js";
+import { BASE, CITY, GOOGLE_MAP_PIN, DEFAULT_LANDMARKS, DEFAULT_VILLAGES } from "../../data/mapData.js";
 import { useMapView } from "./useMapView.js";
 import MapRoads from "./MapRoads.jsx";
 import PostOfficeBuilding from "./PostOfficeBuilding.jsx";
@@ -24,10 +24,14 @@ const MapBlock = forwardRef(function MapBlock(
   const svgRef = useRef(null), stageRef = useRef(null);
   const [layers, setLayers] = useState({ landmarks: true, labels: true, google: false });
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [hovered, setHovered] = useState(null);
   const { view, viewRef, zoomIn, zoomOut, reset, animateTo } = useMapView(svgRef, stageRef);
 
   const sel = villages.find((v) => v.id === selectedId) || null;
-  const gq = (extra) => encodeURIComponent((extra ? extra + " near " : "") + (sel ? sel.n + ", " : "Magtora, ") + city);
+  // Keep every Google Maps query anchored to the actual branch locality.
+  // Without the pin/district context, common village names can resolve elsewhere.
+  const locality = `Magtora B.O., PIN 242221, ${city}, India`;
+  const gq = (extra) => encodeURIComponent(extra ? `${extra} near ${sel ? sel.n + ", " : ""}${locality}` : `${sel ? sel.n + ", near " : ""}${locality}`);
 
   // select hone par us gaon par fly-to (pehli render par nahi)
   const first = useRef(true);
@@ -68,17 +72,20 @@ const MapBlock = forwardRef(function MapBlock(
         >
           <MapRoads highlighted={highlighted} />
           <PostOfficeBuilding />
-          <MapLandmarks landmarks={landmarks} />
-          <MapPins villages={villages} selectedId={selectedId} dimIds={dimIds} onSelect={(id) => onSelect && onSelect(id)} />
+          <MapLandmarks landmarks={landmarks} onHover={setHovered} />
+          <MapPins villages={villages} selectedId={selectedId} dimIds={dimIds} onSelect={(id) => onSelect && onSelect(id)} onHover={setHovered} />
         </svg>
         <iframe
           id="mg-gframe"
           title="Google Maps"
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
-          src={layers.google ? "https://www.google.com/maps?q=" + gq() + "&z=15&output=embed" : undefined} // key ki zarurat nahi
+          // Short links can time out inside an iframe; use a stable embed query here.
+          // The nearby/open-in-Google button still uses the user's exact pin link.
+          src={layers.google ? "https://www.google.com/maps?q=" + encodeURIComponent("Magtora B.O. near Jalalabad, Shahjahanpur, Uttar Pradesh 242221, India") + "&z=15&output=embed" : undefined}
         />
         <MapToolbar zoomLabel={Math.round((BASE.w / view.w) * 100) + "%"} onIn={zoomIn} onOut={zoomOut} onFullscreen={() => setIsFullscreen((value) => !value)} onReset={reset} isFullscreen={isFullscreen} />
+        {hovered && !layers.google && <div className="map-hover-card" role="status"><span>{hovered.ic || "📍"}</span><div><strong>{hovered.n}</strong><small>{hovered.id === "magtora" ? "मुख्य डाकघर / Main branch" : hovered.ic ? "Landmark" : "गाँव पर क्लिक करके विवरण देखें"}</small></div></div>}
       </div>
       <MapLayers layers={layers} onToggle={(k) => setLayers((s) => ({ ...s, [k]: !s[k] }))} />
       <MapNearby village={sel} landmarks={landmarks} gq={gq} />
