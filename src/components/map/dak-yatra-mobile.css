@@ -1,0 +1,16 @@
+@media (max-width: 650px) {
+  .dy-tracker { padding-inline: 0; }
+  .dy-nodes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; align-items: start; }
+  .dy-node { width: 100%; min-width: 0; padding: 0 2px !important; overflow: visible; }
+  .dy-node .dy-badge { width: 30px; height: 30px; flex: none; font-size: 13px; }
+  .dy-node span { width: 100%; min-width: 0; align-items: center; }
+  .dy-node strong, .dy-node small { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dy-node strong { font-size: 9px; }
+  .dy-node small { font-size: 7.5px; }
+  .dy-track-line { left: 14%; right: 14%; top: 33px; }
+  .dy-node.current .dy-badge { transform: scale(1.08); }
+  .dy-scene .dy-post-office, .dy-scene .dy-sort-office { width: 96px; transform: scale(.58); }
+  .dy-scene .po-left { left: 0; transform-origin: left bottom; }
+  .dy-scene .dy-sort-office { left: 50%; transform-origin: center bottom; }
+  .dy-scene .po-right { right: 0; transform-origin: right bottom; }
+}
