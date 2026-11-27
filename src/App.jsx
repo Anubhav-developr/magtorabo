@@ -9,7 +9,8 @@ import MapCard from "./components/MapCard.jsx";
 import VillageDetail from "./components/VillageDetail.jsx";
 import VillageList from "./components/VillageList.jsx";
 import HolidayCalendar from "./components/HolidayCalendar.jsx";
-import QuickLinks from "./components/QuickLinks.jsx";
+import PassbookLinksCard from "./components/PassbookLinksCard.jsx";
+import PassbookCover from "./components/passbook-cover/PassbookCover.jsx";
 import Footer from "./components/Footer.jsx";
 import StartupAnimation from "./components/StartupAnimation.jsx";
 import ComplaintBook from "./components/ComplaintBook.jsx";
@@ -79,7 +80,7 @@ export default function App() {
       </main>
       <main className="wide">
         <ComplaintBook />
-        <QuickLinks />
+        <PassbookCover><PassbookLinksCard /></PassbookCover>
       </main>
       <HolidayCalendar open={calOpen} onClose={() => setCalOpen(false)} ist={ist} />
       <Footer />
